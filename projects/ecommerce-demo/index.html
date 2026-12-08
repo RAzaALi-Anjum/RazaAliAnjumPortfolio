@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NovaGear — Modern E-Commerce Storefront (Frontend Demo)</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <style>
+    body { background:#060c1d; color:#f1f5f9; font-family:Inter,system-ui,sans-serif; }
+    .store-card { background:#0d1836; border:1px solid rgba(56,189,248,.22); border-radius:16px; }
+    .btn-cyan { background:#00d2ff; color:#041024; font-weight:700; border:none; }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-dark border-bottom border-secondary border-opacity-25 py-3 sticky-top" style="background:#060c1d;">
+    <div class="container">
+      <span class="navbar-brand fw-bold"><i class="bi bi-bag-check-fill text-info me-2"></i>NovaGear <small class="text-secondary fw-normal">(Demo Store)</small></span>
+      <div class="d-flex gap-2">
+        <button class="btn btn-sm btn-cyan" data-bs-toggle="offcanvas" data-bs-target="#cartDrawer">
+          <i class="bi bi-cart3 me-1"></i>Cart (<span id="cartCount">0</span>)
+        </button>
+        <a href="../../index.html" class="btn btn-sm btn-outline-light">Portfolio</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container py-5">
+    <div class="alert alert-info py-2 small mb-4">
+      <i class="bi bi-info-circle me-1"></i><strong>Frontend Concept Demo:</strong> Product search, category filters, and cart state run in-browser with Vanilla JavaScript. Checkout is a non-transactional UI demonstration.
+    </div>
+
+    <div class="row g-3 mb-4">
+      <div class="col-md-6">
+        <input type="search" id="searchInput" class="form-control bg-dark text-white border-secondary" placeholder="Search accessories, audio, keyboards..." oninput="renderCatalog()">
+      </div>
+      <div class="col-md-6 d-flex flex-wrap gap-2">
+        <button class="btn btn-sm btn-info cat-btn active" onclick="setCat('all', this)">All</button>
+        <button class="btn btn-sm btn-outline-info cat-btn" onclick="setCat('audio', this)">Audio</button>
+        <button class="btn btn-sm btn-outline-info cat-btn" onclick="setCat('peripherals', this)">Peripherals</button>
+        <button class="btn btn-sm btn-outline-info cat-btn" onclick="setCat('accessories', this)">Accessories</button>
+      </div>
+    </div>
+
+    <div class="row g-4" id="catalogGrid"></div>
+  </div>
+
+  <!-- Offcanvas Cart -->
+  <div class="offcanvas offcanvas-end text-bg-dark" tabindex="-1" id="cartDrawer">
+    <div class="offcanvas-header border-bottom border-secondary">
+      <h5 class="offcanvas-title">Demo Shopping Cart</h5>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column">
+      <div id="cartItems" class="flex-grow-1"></div>
+      <div class="border-top border-secondary pt-3">
+        <div class="d-flex justify-content-between fw-bold mb-2"><span>Demo Total:</span><span class="text-info" id="cartTotal">$0</span></div>
+        <button class="btn btn-cyan w-100" onclick="alert('Demo Checkout Only: No payment gateway is connected to this frontend concept.')">Demo Checkout</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const PRODUCTS = [
+      { id: 1, name: "Studio Wireless ANC Headphones", cat: "audio", price: 129, icon: "bi-headphones" },
+      { id: 2, name: "Tactile 75% Mechanical Keyboard", cat: "peripherals", price: 95, icon: "bi-keyboard" },
+      { id: 3, name: "Precision Ergonomic Wireless Mouse", cat: "peripherals", price: 59, icon: "bi-mouse" },
+      { id: 4, name: "USB-C 8-in-1 Developer Hub", cat: "accessories", price: 45, icon: "bi-usb-plug" },
+      { id: 5, name: "USB Condenser Desk Microphone", cat: "audio", price: 79, icon: "bi-mic" },
+      { id: 6, name: "Aluminum Laptop Riser Stand", cat: "accessories", price: 39, icon: "bi-laptop" }
+    ];
+    let currentCat = "all";
+    let cart = [];
+
+    function setCat(cat, btn) {
+      currentCat = cat;
+      document.querySelectorAll('.cat-btn').forEach(b => { b.classList.remove('btn-info','active'); b.classList.add('btn-outline-info'); });
+      btn.classList.remove('btn-outline-info'); btn.classList.add('btn-info','active');
+      renderCatalog();
+    }
+
+    function renderCatalog() {
+      const q = document.getElementById('searchInput').value.toLowerCase();
+      const filtered = PRODUCTS.filter(p => (currentCat === 'all' || p.cat === currentCat) && p.name.toLowerCase().includes(q));
+      document.getElementById('catalogGrid').innerHTML = filtered.map(p => `
+        <div class="col-sm-6 col-lg-4">
+          <div class="store-card p-4 h-100 d-flex flex-column">
+            <div class="text-center py-4 mb-3 rounded bg-dark bg-opacity-50"><i class="bi ${p.icon} text-info" style="font-size:2.6rem;"></i></div>
+            <span class="text-uppercase text-info small">${p.cat}</span>
+            <h3 class="h6 fw-bold mt-1">${p.name}</h3>
+            <div class="mt-auto pt-3 d-flex justify-content-between align-items-center">
+              <span class="fw-bold fs-5">$${p.price}</span>
+              <button class="btn btn-sm btn-cyan" onclick="addToCart(${p.id})">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function addToCart(id) {
+      const item = PRODUCTS.find(p => p.id === id);
+      const existing = cart.find(c => c.id === id);
+      if (existing) existing.qty++; else cart.push({ ...item, qty: 1 });
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      document.getElementById('cartCount').textContent = cart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById('cartTotal').textContent = '$' + cart.reduce((s, i) => s + i.price * i.qty, 0);
+      document.getElementById('cartItems').innerHTML = cart.length === 0
+        ? '<p class="text-secondary small">Your demo cart is empty.</p>'
+        : cart.map(i => `<div class="d-flex justify-content-between align-items-center mb-3"><div><div class="small fw-semibold">${i.name}</div><div class="text-secondary small">$${i.price} x ${i.qty}</div></div><button class="btn btn-sm btn-outline-danger" onclick="removeItem(${i.id})"><i class="bi bi-trash"></i></button></div>`).join('');
+    }
+
+    function removeItem(id) {
+      cart = cart.filter(c => c.id !== id);
+      updateCartUI();
+    }
+
+    renderCatalog();
+    updateCartUI();
+  </script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <defs>
+    <linearGradient id="bg7" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#081126"/><stop offset="100%" stop-color="#172047"/></linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg7)"/>
+  <rect x="115" y="95" width="215" height="225" rx="16" fill="#0c1c3d" stroke="#38bdf8" stroke-width="2.5"/>
+  <text x="222" y="130" text-anchor="middle" fill="#7dd3fc" font-family="Arial, sans-serif" font-size="13" font-weight="700">INPUT IMAGE A</text>
+  <circle cx="222" cy="212" r="54" fill="#1e3a8a" stroke="#38bdf8" stroke-width="2"/>
+  <text x="222" y="217" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="13" font-weight="700">Feature Vector A</text>
+  <rect x="470" y="95" width="215" height="225" rx="16" fill="#0c1c3d" stroke="#8b5cf6" stroke-width="2.5"/>
+  <text x="577" y="130" text-anchor="middle" fill="#c4b5fd" font-family="Arial, sans-serif" font-size="13" font-weight="700">INPUT IMAGE B</text>
+  <circle cx="577" cy="212" r="54" fill="#312e81" stroke="#a855f7" stroke-width="2"/>
+  <text x="577" y="217" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="13" font-weight="700">Feature Vector B</text>
+  <line x1="330" y1="208" x2="470" y2="208" stroke="#00d2ff" stroke-width="3" stroke-dasharray="8 6"/>
+  <rect x="275" y="345" width="250" height="44" rx="22" fill="#00d2ff"/>
+  <text x="400" y="372" text-anchor="middle" fill="#041024" font-family="Arial, sans-serif" font-size="14" font-weight="800">BREED SIMILARITY MATCH</text>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#09132b"/><stop offset="100%" stop-color="#0f2347"/></linearGradient>
+    <linearGradient id="acc1" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#00d2ff"/><stop offset="100%" stop-color="#3b82f6"/></linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg1)"/>
+  <g stroke="#1e3a6d" stroke-width="1" opacity="0.35">
+    <line x1="0" y1="90" x2="800" y2="90"/><line x1="0" y1="180" x2="800" y2="180"/>
+    <line x1="0" y1="270" x2="800" y2="270"/><line x1="0" y1="360" x2="800" y2="360"/>
+    <line x1="160" y1="0" x2="160" y2="450"/><line x1="400" y1="0" x2="400" y2="450"/><line x1="640" y1="0" x2="640" y2="450"/>
+  </g>
+  <rect x="285" y="45" width="230" height="360" rx="28" fill="#060c1d" stroke="#00d2ff" stroke-width="2.5"/>
+  <rect x="302" y="75" width="196" height="90" rx="14" fill="url(#acc1)" opacity="0.22"/>
+  <text x="320" y="108" fill="#7dd3fc" font-family="Arial, sans-serif" font-size="13" font-weight="700">ADMIN WALLET &amp; LEDGER</text>
+  <text x="320" y="142" fill="#ffffff" font-family="Arial, sans-serif" font-size="24" font-weight="800">Realtime Sync</text>
+  <rect x="302" y="182" width="196" height="54" rx="10" fill="#101f3f" stroke="#2563eb"/>
+  <circle cx="326" cy="209" r="11" fill="#00d2ff" opacity="0.8"/>
+  <rect x="348" y="198" width="110" height="9" rx="4" fill="#cbd5e1"/>
+  <rect x="348" y="214" width="75" height="7" rx="3" fill="#64748b"/>
+  <rect x="302" y="250" width="196" height="54" rx="10" fill="#101f3f" stroke="#2563eb"/>
+  <circle cx="326" cy="277" r="11" fill="#8b5cf6" opacity="0.85"/>
+  <rect x="348" y="266" width="120" height="9" rx="4" fill="#cbd5e1"/>
+  <rect x="348" y="282" width="85" height="7" rx="3" fill="#64748b"/>
+  <rect x="302" y="320" width="196" height="44" rx="10" fill="url(#acc1)"/>
+  <text x="400" y="347" text-anchor="middle" fill="#041024" font-family="Arial, sans-serif" font-size="14" font-weight="800">OCR + GPT VERIFIED</text>
+  <rect x="70" y="110" width="175" height="74" rx="12" fill="#0d1b38" stroke="#38bdf8"/>
+  <text x="90" y="140" fill="#38bdf8" font-family="Arial, sans-serif" font-size="13" font-weight="700">ROLE ACCESS</text>
+  <text x="90" y="164" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="14">Admin · Initiator · Client</text>
+  <rect x="555" y="245" width="180" height="74" rx="12" fill="#0d1b38" stroke="#8b5cf6"/>
+  <text x="575" y="275" fill="#c4b5fd" font-family="Arial, sans-serif" font-size="13" font-weight="700">RISK &amp; OCR ENGINE</text>
+  <text x="575" y="299" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="14">Receipt &amp; Statement Scan</text>
+</svg>
